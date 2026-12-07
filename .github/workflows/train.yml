@@ -1,12 +1,10 @@
-name: Train My AI
+name: Chat with AI
 
 on:
-  push:
-    branches: [ main ]
-  workflow_dispatch: # Позволяет запускать вручную
+  workflow_dispatch: # Запускаем вручную кнопкой
 
 jobs:
-  build:
+  chat:
     runs-on: ubuntu-latest
 
     steps:
@@ -18,14 +16,9 @@ jobs:
       with:
         python-version: '3.10'
 
-    - name: Install PyTorch
-      run: pip install torch numpy
+    - name: Install dependencies
+      run: |
+        pip install torch transformers
 
-    - name: Train Model
-      run: python train.py
-
-    - name: Upload Model
-      uses: actions/upload-artifact@v4
-      with:
-        name: trained-model
-        path: my_ai_model.pth
+    - name: Run Chat
+      run: python chat.py
